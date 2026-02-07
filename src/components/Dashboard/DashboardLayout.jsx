@@ -3,6 +3,8 @@ import Header from './Header';
 import PlantDiagram from '../WaterPlant/PlantDiagram';
 import AttackSelector from '../AttackPanel/AttackSelector';
 import ResponseLog from '../AILog/ResponseLog';
+import TwinChart from '../Charts/TwinChart';
+import GapPanel from '../GapSummary/GapPanel'; // ADD THIS
 import Placeholder from '../UI/Placeholder';
 import './DashboardLayout.css';
 
@@ -14,11 +16,9 @@ const DashboardLayout = () => {
     console.log('=== ATTACK INJECTED ===');
     console.log('Full Attack Data:', attackData);
     
-    // Set attacked stage
     setAttackedStage(attackData.targetStage);
     setAttackType(attackData.attackType);
     
-    // Auto-recover after 8 seconds (for demo)
     setTimeout(() => {
       console.log('=== AUTO RECOVERY ===');
       setAttackedStage(null);
@@ -37,16 +37,15 @@ const DashboardLayout = () => {
               attackType={attackType}
             />
             
-            <Placeholder 
-              title="Twin vs Real Chart" 
-              subtitle="D3.js time-series visualization"
-              height="280px"
+            <TwinChart 
+              attackedStage={attackedStage}
+              attackType={attackType}
             />
             
-            <Placeholder 
-              title="Cybersecurity Gaps" 
-              subtitle="Discovered vulnerabilities"
-              height="200px"
+            {/* REPLACE PLACEHOLDER WITH GAP PANEL */}
+            <GapPanel 
+              attackedStage={attackedStage}
+              attackType={attackType}
             />
           </div>
           
@@ -59,7 +58,6 @@ const DashboardLayout = () => {
               height="180px"
             />
             
-            {/* REPLACE PLACEHOLDER WITH RESPONSE LOG */}
             <ResponseLog 
               attackedStage={attackedStage}
               attackType={attackType}

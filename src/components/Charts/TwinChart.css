@@ -2,7 +2,7 @@
   background: var(--bg-tertiary);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
-  min-height: 320px;
+  width: 100%;
 }
 
 .chart-header {
@@ -10,7 +10,6 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: var(--space-4);
-  flex-wrap: wrap;
   gap: var(--space-3);
 }
 
@@ -24,7 +23,6 @@
 .chart-legend {
   display: flex;
   gap: var(--space-4);
-  flex-wrap: wrap;
 }
 
 .legend-item {
@@ -36,7 +34,7 @@
 }
 
 .legend-line {
-  width: 28px;
+  width: 24px;
   height: 3px;
   border-radius: 2px;
 }
@@ -45,15 +43,10 @@
   background: #3B82F6;
 }
 
-.legend-line--real-normal {
+.legend-line--normal {
   background: #10B981;
 }
 
-.legend-line--real-attack {
+.legend-line--attack {
   background: #EF4444;
-}
-
-/* Animations */
-.divergence-area {
-  transition: opacity 500ms ease;
 }
